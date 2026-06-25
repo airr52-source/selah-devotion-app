@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe3" />
+    <meta name="description" content="A quiet, grace-based personal devotion for what you are feeling today." />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet" />
+    <title>Selah — Personal devotion</title>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#">Selah<span>.</span></a>
+        <button class="about-button" id="aboutButton" type="button">About this space</button>
+      </nav>
+
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="eyebrow"><span></span> A quiet moment with God</div>
+        <h1 id="pageTitle">Bring what you feel.<br /><em>Receive His truth.</em></h1>
+        <p class="intro">Share what is on your heart. We’ll offer a short, grace-based devotion rooted in Scripture — no chat, no noise.</p>
+
+        <form class="feeling-form" id="feelingForm">
+          <label for="feelingInput">What are you feeling right now?</label>
+          <div class="input-wrap">
+            <textarea id="feelingInput" rows="3" maxlength="320" placeholder="I feel afraid because sales have been poor..." required></textarea>
+            <div class="form-footer">
+              <span id="charCount">0 / 320</span>
+              <button class="receive-button" type="submit">
+                <span>Receive a devotion</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+              </button>
+            </div>
+          </div>
+          <fieldset class="teaching-focus">
+            <legend>Teaching emphasis</legend>
+            <div class="focus-options">
+              <button class="active" type="button" data-focus="blend">Balanced blend</button>
+              <button type="button" data-focus="grace">Grace &amp; finished work</button>
+              <button type="button" data-focus="hope">Hope &amp; encouragement</button>
+              <button type="button" data-focus="gentle-grace">Gentle grace &amp; love</button>
+              <button type="button" data-focus="renewed-mind">Renewed mind &amp; action</button>
+              <button type="button" data-focus="active-faith">Active faith in God’s Word</button>
+            </div>
+            <p class="generation-status" id="generationStatus">Checking AI connection…</p>
+          </fieldset>
+        </form>
+
+        <div class="prompts" aria-label="Example feelings">
+          <span>Not sure what to write?</span>
+          <button type="button" data-prompt="I feel anxious about work and money.">I feel anxious</button>
+          <button type="button" data-prompt="I want to praise God for something wonderful today.">I’m grateful</button>
+          <button type="button" data-prompt="I don't know how to communicate with my children.">I need wisdom</button>
+        </div>
+      </section>
+
+      <section class="devotion-section" id="devotionSection" aria-live="polite" hidden>
+        <div class="section-rule"><span>FOR YOUR HEART TODAY</span></div>
+        <article class="devotion-card">
+          <div class="card-topline">
+            <div class="result-labels">
+              <p id="themeLabel">WHEN FEAR FEELS LOUD</p>
+              <span id="focusLabel">BALANCED BIBLICAL BLEND</span>
+              <span id="sourceLabel">FROM THE DEVOTIONAL LIBRARY</span>
+            </div>
+            <button class="copy-button" id="copyButton" type="button" aria-label="Copy devotion">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="1"/><path d="M4 12H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="scripture-list" id="scriptureList"></div>
+          <div class="leaf-divider" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+          <p class="devotion-copy" id="devotionCopy"></p>
+          <div class="prayer">
+            <span>A SIMPLE PRAYER</span>
+            <p id="prayerText"></p>
+          </div>
+        </article>
+        <button class="another-button" id="anotherButton" type="button">Share something else</button>
+      </section>
+
+      <footer>
+        <p>Scripture for the heart. Grace for the journey.</p>
+        <p>Devotions are for reflection and do not replace pastoral or professional care.</p>
+      </footer>
+    </main>
+
+    <dialog id="aboutDialog">
+      <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
+      <p class="dialog-kicker">ABOUT SELAH</p>
+      <h2>A pause for truth and grace.</h2>
+      <p>Selah offers a brief Scripture-based reflection for the emotion or situation you share. It does not continue a conversation or try to replace the wisdom of Scripture, prayer, church community, or trusted care.</p>
+    </dialog>
+    <script src="./src/main.js"></script>
+  </body>
+</html>
